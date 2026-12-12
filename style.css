@@ -90,3 +90,6 @@
   .hero-grid>div:first-child,.arrive {animation:rise .75s ease-out}
 }
 @media(min-width:801px){.hero{padding:clamp(54px,5vw,88px) 0}}
+.contact-note address {font-style:normal;color:var(--muted);margin-bottom:20px}
+.contact-note .btn {gap:8px;padding-inline:14px;text-align:center}
+.contact-note svg {flex:none}
