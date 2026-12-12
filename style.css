@@ -15,3 +15,78 @@
   }
   html:not(.js) .header { position: static; }
 }
+
+.gallery {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:#27251f;
+  border:1px solid #87714a;
+  border-radius:6px;
+  touch-action:pan-y pinch-zoom;
+}
+.hero .gallery {
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:50% 50% 6px 6px / 40% 40% 6px 6px;
+  outline:1px solid #d6b66e80;
+  outline-offset:7px;
+}
+#events .gallery {
+  width:min(var(--width),calc(100% - 48px));
+  margin:44px auto 0;
+  height:clamp(280px,35vw,480px);
+}
+.gallery img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  visibility:hidden;
+}
+.gallery img.current {opacity:1;visibility:visible}
+.controls {
+  display:none;
+  position:absolute;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  align-items:center;
+  padding:3px;
+  background:#100f0dea;
+  border:1px solid #d6b66e80;
+  border-radius:32px;
+  color:var(--gold);
+  font:600 12px system-ui;
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+.js .controls {display:flex}
+.controls button {
+  width:44px;
+  height:44px;
+  border:none;
+  background:transparent;
+  border-radius:50%;
+  color:white;
+  cursor:pointer;
+  font-size:21px;
+  outline-offset:-3px;
+}
+.controls button:last-child {font-size:15px;color:var(--gold)}
+.controls button:hover {background:#ffffff24}
+@media(max-width:800px){
+  .hero .gallery {aspect-ratio:6/5;border-radius:100px 100px 5px 5px;margin-top:18px}
+  .hero {padding:48px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .gallery img {transition:opacity .9s,visibility .9s,transform 7s ease-out}
+  .gallery img.current {transform:scale(1.055)}
+  .btn,.service,.nav a {transition:transform .3s,color .3s,background-color .3s,box-shadow .3s}
+  .btn:hover,.service:hover {transform:translateY(-4px);box-shadow:0 12px 24px #100e091a}
+  @keyframes rise {from {opacity:0;transform:translateY(18px)}}
+  .hero-grid>div:first-child,.arrive {animation:rise .75s ease-out}
+}
+@media(min-width:801px){.hero{padding:clamp(54px,5vw,88px) 0}}
