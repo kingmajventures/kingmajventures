@@ -75,3 +75,14 @@ if ('IntersectionObserver' in window) {
   });
   document.querySelectorAll('.intro,.services,.split').forEach(el => reveal.observe(el));
 }
+
+// Only reveal venue images once the actual asset has loaded.
+for (const figure of document.querySelectorAll('.photo-pending')) {
+  const img = figure.querySelector('img');
+  if (!img) continue;
+  // Hidden lazy images may not start loading; explicitly request these assets.
+  img.loading = 'eager';
+  const show = () => { if (img.naturalWidth > 0) { figure.hidden = false; if (figure.classList.contains('venue-photo')) { const status = document.getElementById('venue-photo-status'); if (status) status.hidden = true; } } };
+  img.addEventListener('load', show, {once:true});
+  if (img.complete) show();
+}
