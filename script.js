@@ -2,10 +2,12 @@ document.documentElement.classList.add('js');
 const button=document.querySelector('.menu');
 const nav=document.querySelector('#site-nav');
 if(button && nav){
-  const close=()=>{nav.classList.remove('open');button.setAttribute('aria-expanded','false');};
-  button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});
-  document.addEventListener('click', e => { if (!button.contains(e.target)) close(); });
-  document.addEventListener('focusin', e => { if (!nav.contains(e.target) && e.target !== button) close(); });
+  const menuLabel=button.querySelector('span');
+  const close=()=>{nav.classList.remove('open');button.setAttribute('aria-expanded','false');if(menuLabel)menuLabel.textContent='Menu';};
+  button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));if(menuLabel)menuLabel.textContent=open?'Close':'Menu';});
+  document.addEventListener('click', e => { if (!button.contains(e.target)&&!nav.contains(e.target)) close(); });
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
+  document.addEventListener('focusin', e => { if (!nav.contains(e.target) && !button.contains(e.target)) close(); });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();button.focus();}});
   window.matchMedia('(min-width: 1001px)').addEventListener('change',close);
 }
@@ -111,3 +113,6 @@ for (const figure of document.querySelectorAll('.photo-pending')) {
 // General enquiry: messages are reviewed and sent in the visitor's own messaging app.
 const enquiryForm=document.querySelector('#enquiry-form');
 if(enquiryForm){enquiryForm.addEventListener('submit',event=>{event.preventDefault();const values=new FormData(enquiryForm);const message=['Hello KINGMAJ VENTURES,','', 'Name: '+values.get('name'),'Contact: '+(values.get('contact')||'Not provided'),'Topic: '+values.get('topic'),'','Message: '+values.get('message')].join('\n');if(event.submitter?.value==='email'){location.href='mailto:owusukonadu1992@gmail.com?subject='+encodeURIComponent('KINGMAJ VENTURES general enquiry')+'&body='+encodeURIComponent(message);}else{location.href='https://wa.me/4917662063758?text='+encodeURIComponent(message);}});}
+
+// Keep the mobile contact bar clear of the on-screen keyboard.
+if(enquiryForm){enquiryForm.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))document.documentElement.classList.add('form-keyboard');});enquiryForm.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(!enquiryForm.contains(document.activeElement)||!document.activeElement.matches('input,textarea,select'))document.documentElement.classList.remove('form-keyboard');}));}
