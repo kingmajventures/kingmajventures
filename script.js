@@ -107,3 +107,7 @@ for (const figure of document.querySelectorAll('.photo-pending')) {
  stage.addEventListener('touchstart',e=>{if(e.touches.length===1&&zoom===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY;}else startX=null;},{passive:true});stage.addEventListener('touchend',e=>{if(startX===null)return;const t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;startX=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));},{passive:true});
  window.addEventListener('resize',resize);if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);
 })();
+
+// General enquiry: messages are reviewed and sent in the visitor's own messaging app.
+const enquiryForm=document.querySelector('#enquiry-form');
+if(enquiryForm){enquiryForm.addEventListener('submit',event=>{event.preventDefault();const values=new FormData(enquiryForm);const message=['Hello KINGMAJ VENTURES,','', 'Name: '+values.get('name'),'Contact: '+(values.get('contact')||'Not provided'),'Topic: '+values.get('topic'),'','Message: '+values.get('message')].join('\n');if(event.submitter?.value==='email'){location.href='mailto:owusukonadu1992@gmail.com?subject='+encodeURIComponent('KINGMAJ VENTURES general enquiry')+'&body='+encodeURIComponent(message);}else{location.href='https://wa.me/4917662063758?text='+encodeURIComponent(message);}});}
