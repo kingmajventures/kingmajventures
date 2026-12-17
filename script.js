@@ -52,6 +52,7 @@ if(enquiryForm){enquiryForm.addEventListener('focusin',e=>{if(e.target.matches('
  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
  navLinks.forEach(link=>link.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;requested=sections.find(x=>x.link===link)?.section||null;schedule();}));
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);document.addEventListener('animationend',e=>{if(e.animationName==='section-arrive')e.target.closest('.section-arrival')?.classList.remove('section-arrival');});schedule();
- const art=document.querySelector('.hero-art-wrap'),toggle=art?.querySelector('.motion-toggle');if(!art||!toggle)return;
- let paused=false,visible=true;function sync(){const playing=!paused&&!reduced.matches&&visible&&!document.hidden;art.classList.toggle('is-playing',playing);toggle.hidden=reduced.matches;toggle.textContent=paused?'Play animation':'Pause animation';toggle.setAttribute('aria-pressed',String(paused));}toggle.addEventListener('click',()=>{paused=!paused;sync();});document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.1}).observe(art);sync();
+ const art=document.querySelector('.hero-art-wrap');if(!art)return;
+ let visible=true;function sync(){art.classList.toggle('is-playing',!reduced.matches&&visible&&!document.hidden);}
+ document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.1}).observe(art);sync();
 })();
